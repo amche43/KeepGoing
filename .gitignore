@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env*
+*.exe
+*.zip
+*.spec
+build/
+dist/
+settings.json
+KeepGoing-templates*.json
+*.log

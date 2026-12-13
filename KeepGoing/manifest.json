@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "KeepGoing · 自动续发",
+  "version": "1.7.0",
+  "description": "多平台限次续发、回复规则与提醒。支持 ChatGPT 及实验适配 Claude、Gemini、DeepSeek、Grok。",
+  "permissions": [
+    "storage",
+    "notifications"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "icons": {
+    "128": "icon.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://claude.ai/*",
+        "https://gemini.google.com/*",
+        "https://chat.deepseek.com/*",
+        "https://grok.com/*"
+      ],
+      "js": [
+        "workflows.js",
+        "policy.js",
+        "panel.js"
+      ]
+    }
+  ],
+  "host_permissions": [
+    "http://127.0.0.1/*"
+  ],
+  "action": {
+    "default_popup": "pair.html"
+  }
+}
