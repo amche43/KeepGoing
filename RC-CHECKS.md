@@ -39,3 +39,8 @@ node test-tabs.cjs
 复测磁盘写入失败、旧断点拦截和有效断点恢复，请运行 python -B test_recovery.py --zh 和 python -B test_recovery.py --en。两种语言均已通过模拟测试。
 单实例测试：python -B test_instance.py --exe 在临时配置目录验证八进程竞争、异常退出释放、目录隔离及双语重复启动请求。仅测试源码时省略 --exe。
 运行 python -B test_offline.py --zh 和 --en 模拟两分钟心跳中断、离线到期、联网及手动恢复。预约、续发、限流重试均通过。测试未更改实际系统网络。
+
+## 稳定性和安装包
+
+运行 `python -B test_soak.py --minutes 1440 --interval 60 --report soak.csv`，使用未占用的报告文件名，保持机器唤醒。每分钟在同一桌面进程中运行一个双轮模拟任务，记录 Python 工作集、句柄数和 CPU 时间，不包含 Node 子进程。保留已完成的任务。两分钟短测（间隔 5 秒）完成 24 个任务、48 次模拟发送。末次工作集 54.8 MiB，490 个句柄。尚无 24 小时结果。
+Windows Installer 管理解包后，25 个文件与源文件逐字节一致，中英文 EXE 自检通过。未在系统中注册安装。

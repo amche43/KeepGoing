@@ -82,3 +82,7 @@ Updated desktop builds share one instance per Windows local settings folder. Lau
 ## Sleep and offline handling
 
 A desktop heartbeat gap of at least 60 seconds or a backward clock change pauses active non-demo jobs. If Windows reports offline when a scheduled start, follow-up or rate-limit retry is due, the desktop holds that step. Reconnect, review the conversation and resume manually. Reconnecting alone does not resend it. This check excludes manually started first turns. Windows connectivity does not guarantee service availability.
+
+## Windows x64 installer candidate
+
+After building and copying the EXE, use 64-bit Python 3.12 to run `python -B package_msi.py`. The unsigned MSI targets `%LOCALAPPDATA%\Programs\KeepGoing` for the current user. The Start menu shortcut uses the saved language. Load the KeepGoing subfolder manually for the browser extension. Exit earlier versions first. Use the portable build for daily work until install, upgrade and uninstall testing is complete.

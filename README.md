@@ -82,3 +82,7 @@ python -m PyInstaller --onefile --windowed --name KeepGoingDesktop --icon KeepGo
 ## 休眠与离线
 
 桌面程序发现心跳中断至少 60 秒或系统时间回退，会暂停活动中的非演示任务。预约、自动续发或限流重试到点时，如果 Windows 明确报告离线，程序会保留当前步骤并暂停。联网后请核对原会话，点击继续。恢复网络本身不会触发补发。手动发起的首轮不受此检查限制，系统联网也不保证 AI 服务可用。
+
+## Windows x64 安装包候选版
+
+使用 64 位 Python 3.12，在构建并复制新版 EXE 后运行 `python -B package_msi.py`。生成的未签名 MSI 面向当前用户，目标目录为 `%LOCALAPPDATA%\Programs\KeepGoing`。开始菜单入口使用保存的语言。浏览器扩展需手动加载安装目录内的 KeepGoing 子目录。安装前退出旧版。MSI 尚未完成真实安装、升级和卸载验收，日常使用建议选择便携版。

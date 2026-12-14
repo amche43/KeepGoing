@@ -14,3 +14,8 @@ Live account testing, a 24-hour soak and installer verification remain pending. 
 Disk failure and stale versus current recovery checks passed in both languages. Run python -B test_recovery.py --en and repeat with --zh.
 Run python -B test_instance.py --exe for eight concurrent contenders, crash recovery, profile isolation and bilingual restore requests. Omit --exe for source only.
 Run python -B test_offline.py --en and repeat with --zh. Scheduled starts, follow-ups and retries passed simulated heartbeat gaps, offline deadlines and manual resumption. No system network changes were made.
+
+## Soak and installer checks
+
+Run `python -B test_soak.py --minutes 1440 --interval 60 --report soak.csv --en` with a fresh report name. Keep Windows awake. Each minute the same desktop process runs a two-turn mock job and retains completed jobs. Python working set, handles and CPU exclude Node children. A two-minute smoke test at five-second intervals completed 24 jobs and 48 mock turns, ending at 54.8 MiB and 490 handles. No 24-hour result yet.
+Windows Installer administrative extraction produced 25 byte-identical files. Both language self-tests passed. The product was not registered on the system.
