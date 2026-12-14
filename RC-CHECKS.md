@@ -37,3 +37,4 @@ node test-tabs.cjs
 - 签名、安装程序、正式发布说明与 GitHub Release。
 
 复测磁盘写入失败、旧断点拦截和有效断点恢复，请运行 python -B test_recovery.py --zh 和 python -B test_recovery.py --en。两种语言均已通过模拟测试。
+单实例测试：python -B test_instance.py --exe 在临时配置目录验证八进程竞争、异常退出释放、目录隔离及双语重复启动请求。仅测试源码时省略 --exe。

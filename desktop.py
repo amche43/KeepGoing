@@ -57,6 +57,16 @@ BASE=Path(sys.executable if getattr(sys,"frozen",False) else __file__).resolve()
 from kg_locale import load_locale
 LANG,LANGFILE,tr=load_locale(BASE)
 EN=LANG=='en'
+lease=None
+if __name__=='__main__' and '--selftest' not in sys.argv:
+    from kg_instance import DesktopLease
+    try:
+        lease=DesktopLease(LANGFILE.parent)
+    except OSError:
+        messagebox.showerror('KeepGoing','Cannot lock the settings folder. Check permissions.' if EN else '无法锁定设置目录，请检查目录权限。')
+        raise SystemExit(1)
+    if not lease.primary:raise SystemExit(0)
+
 def switch_language():
     target='zh' if EN else 'en'
     try:
@@ -2341,6 +2351,19 @@ if __name__=='__main__':
                 vault(True)
         root.after(250,offer_restore)
     elif not prefs.get('intro10'):root.after(200,guide)
+    if lease:
+        def check_restore():
+            try:
+                if lease.requested():
+                    full()
+                    root.deiconify()
+                    window=root.grab_current() or root
+                    window.lift()
+                    window.focus_force()
+            except (OSError,tk.TclError):
+                pass
+            root.after(500,check_restore)
+        root.after(500,check_restore)
     root.mainloop()
 
 

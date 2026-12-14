@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 from zipfile import ZipFile, ZIP_DEFLATED
 
@@ -22,6 +23,7 @@ FILES += [f'screens/{view}{lang}.png' for view in ('full','mini','float') for la
 
 
 def build():
+    subprocess.run([sys.executable, '-B', str(ROOT/'test_instance.py'), '--exe'],check=True)
     subprocess.run(['powershell.exe','-NoProfile','-File',str(ROOT/'test_launchers.ps1')],check=True)
     version = json.loads((ROOT/'KeepGoing/manifest.json').read_text('utf-8-sig'))['version_name']
     target = ROOT.parent / f'KeepGoing-{version}-portable.zip'

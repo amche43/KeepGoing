@@ -73,4 +73,8 @@ After replacing the root EXE with a fresh build, run `python -X utf8 package_por
 
 ## Checkpoint write failures
 
-If a tracked queue cannot save its checkpoint before sending, it stops without submitting that turn. Check free space and folder permissions, then review the original conversation. Reopen recovery if the checkpoint changed. This check does not cover untracked tasks or coordinate separate desktop processes.
+If a tracked queue cannot save its checkpoint before sending, it stops without submitting that turn. Check free space and folder permissions, then review the original conversation. Reopen recovery if the checkpoint changed. This check does not cover untracked tasks.
+
+## Opening KeepGoing twice
+
+Updated desktop builds share one instance per Windows local settings folder. Launching again requests the existing window without changing tasks or language. Exit fully before changing launch languages or updating. Hiding to the tray keeps the app running. Windows releases the lock after a crash. Leave desktop.lock in place. Older builds, separate profiles and independent browser tasks are outside this lock.
