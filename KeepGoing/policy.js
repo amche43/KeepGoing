@@ -16,13 +16,14 @@ function stopReason(text,mark,last){
  const exhausted=limitReason(t)
  if(exhausted)return exhausted
  if(!t)return '未收到有效回复'
- if(/请求权限|需要.{0,8}(授权|批准|权限)|是否允许|请.{0,4}(授权|批准)|permission (required|denied)|approval required|do you (want to )?allow/i.test(t)){
+ if(/请求权限|允许我|请允许|can i (?:install|delete|push|deploy|access)|may i (?:install|delete|push|deploy|access)|需要.{0,8}(授权|批准|权限)|是否允许|请.{0,4}(授权|批准)|permission (required|denied)|approval required|do you (want to )?allow/i.test(t)){
   if(/部署|发布|推送|push|deploy/i.test(t))return '外部发布需要审核'
   if(/删除|覆盖|delete|overwrite/i.test(t))return '文件变更需要审核'
+  if(/安装|依赖|install|npm i\b|pip install/i.test(t))return '依赖安装需要审核'
   if(/网络|联网|访问网址|network/i.test(t))return '网络访问需要审核'
   return '权限请求需要审核'
  }
- if(/something went wrong|出错了|无法继续|【阻塞】|【待确认】|请(你)?(选择|确认|提供)|需要你决定/i.test(t))return '遇到阻塞或需要确认'
+ if(/\[(?:REVIEW|BLOCKED)\]|something went wrong|出错了|无法继续|【阻塞】|【待确认】|请(你)?(选择|确认|提供)|需要你决定/i.test(t))return '遇到阻塞或需要确认'
  if(/[?？]$/.test(end)&&! /^(是否继续|要继续吗|继续吗|shall i continue)[?？]$/i.test(end))return '回复包含待回答的问题'
  if(t===last)return '连续两轮回复相同'
  if(end===mark)return '检测到结束标记'

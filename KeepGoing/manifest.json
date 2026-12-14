@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "KeepGoing · 自动续发",
-  "version": "1.7.0",
-  "description": "多平台限次续发、回复规则与提醒。支持 ChatGPT 及实验适配 Claude、Gemini、DeepSeek、Grok。",
+  "name": "__MSG_name__",
+  "version": "1.99.2",
+  "version_name": "2.0.0-rc.2",
+  "description": "__MSG_description__",
   "permissions": [
     "storage",
     "notifications"
@@ -11,7 +12,10 @@
     "service_worker": "worker.js"
   },
   "icons": {
-    "128": "icon.png"
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
   },
   "content_scripts": [
     {
@@ -23,8 +27,11 @@
         "https://grok.com/*"
       ],
       "js": [
+        "locale.js",
+        "workflows-en.js",
         "workflows.js",
         "policy.js",
+        "adapters.js",
         "panel.js"
       ]
     }
@@ -33,6 +40,27 @@
     "http://127.0.0.1/*"
   ],
   "action": {
-    "default_popup": "pair.html"
-  }
+    "default_popup": "pair.html",
+    "default_icon": {
+      "16": "icon16.png",
+      "32": "icon32.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "default_locale": "zh_CN",
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "icon32.png"
+      ],
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://claude.ai/*",
+        "https://gemini.google.com/*",
+        "https://chat.deepseek.com/*",
+        "https://grok.com/*"
+      ]
+    }
+  ]
 }

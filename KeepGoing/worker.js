@@ -1,6 +1,6 @@
 chrome.runtime.onMessage.addListener(message=>{
   if(typeof message==='string') chrome.notifications.create({
-    type:'basic',title:'KeepGoing',message,iconUrl:'icon.png'
+    type:'basic',title:'KeepGoing',message,iconUrl:'icon128.png'
   })
 })
 chrome.runtime.onMessage.addListener((m,s,reply)=>{

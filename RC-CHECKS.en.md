@@ -1,0 +1,13 @@
+# KeepGoing 2.0 RC2 verification
+
+On 2026-12-14 both Windows launch languages passed executable startup checks. Desktop window and dialog icons were checked. Each language completed 100 simulated concurrent runs without duplicate sends. Five local chat fixtures and multi-tab locking passed in both languages.
+
+From the project root run these commands. Repeat with --zh. Browser fixtures require playwright-core and a compatible installed browser.
+
+    python -B test_language.py --en
+    python -B test_layout.py --en
+    python -B test_concurrency.py --en
+    node test-sites.cjs --en
+    node test-tabs.cjs --en
+
+Live account testing, a 24-hour soak and installer verification remain pending. [Chinese record and earlier results](RC-CHECKS.md)

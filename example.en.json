@@ -1,0 +1,1 @@
+{"format":"keepgoing/1","items":[{"name":"Release check","initial":"Review outstanding issues without editing files.","steps":[{"text":"Summarize release risks and remaining tests.","gate":true}]}]}

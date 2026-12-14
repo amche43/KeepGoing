@@ -1,0 +1,11 @@
+{
+  "language": {
+    "message": "zh"
+  },
+  "name": {
+    "message": "KeepGoing · 自动续发"
+  },
+  "description": {
+    "message": "多平台任务队列、限次续发、审核与提醒。"
+  }
+}

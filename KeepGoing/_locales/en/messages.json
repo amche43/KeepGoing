@@ -1,0 +1,11 @@
+{
+  "language": {
+    "message": "en"
+  },
+  "name": {
+    "message": "KeepGoing · AI follow-ups"
+  },
+  "description": {
+    "message": "Queue prompts, limit automatic follow-ups and pause for review across AI chats."
+  }
+}
