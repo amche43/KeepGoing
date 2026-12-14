@@ -64,3 +64,9 @@ python -m PyInstaller --onefile --windowed --name KeepGoingDesktop --icon KeepGo
 ```
 
 Copy the EXE from dist into the project root. Keep `en.json`, `run.cjs` and the entire `KeepGoing/` directory alongside it. See the test record for commands.
+
+## Portable Windows package
+
+Extract all files and run Start.cmd to use the saved language. The portable build includes the desktop runtime. Python is only needed for source installs and development. Live desktop tasks still require Node.js and Codex CLI. [Source and tests](https://github.com/amche43/KeepGoing)
+
+After replacing the root EXE with a fresh build, run `python -X utf8 package_portable.py`. Windows PowerShell 5.1 must allow local test scripts. The script checks all launchers, extracts the archive and runs both language self-tests before writing a ZIP and SHA-256 checksum in the parent directory.

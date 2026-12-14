@@ -64,3 +64,9 @@ python -m PyInstaller --onefile --windowed --name KeepGoingDesktop --icon KeepGo
 ```
 
 将生成的 EXE 放回项目根目录，保留 `en.json`、`run.cjs` 与整个 `KeepGoing/` 文件夹。测试命令见验收记录。
+
+## Windows 便携包
+
+解压全部文件后双击 Start.cmd，使用已保存的语言。便携版无需安装 Python。运行真实桌面任务仍需 Node.js 和 Codex CLI。便携包不含开发源码，源码与测试见 [GitHub](https://github.com/amche43/KeepGoing)。
+
+维护者在重新构建并替换根目录的 EXE 后，运行 `python -X utf8 package_portable.py`。脚本会测试启动入口，在临时目录解压并自检中英文程序，通过后在上一级目录生成 ZIP 和 SHA-256 校验文件。需要 Windows PowerShell 5.1 允许运行本地测试脚本。
