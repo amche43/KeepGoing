@@ -8,7 +8,7 @@ KeepGoing waits for an AI reply, then sends the next instruction in your queue. 
 
 ## Try it offline
 
-**Windows bundle** — Extract the entire archive. Run `Start-EN.cmd` and select **Offline demo**. Try pausing and switching views without signing in or using model credits. Review active tasks and exit previous versions before upgrading. The Windows build is unsigned.
+**Windows bundle** — Extract the entire archive. Run `Start-EN.cmd` and select **Offline demo**. Try pausing and switching views without signing in or using model credits. Review active tasks and exit previous versions before upgrading. Standard RC2 packages are unsigned. TEST-ONLY packages use an untrusted local certificate. Do not add it to your trust store.
 
 **GitHub source** — Download and extract the source ZIP. The repository does not include an EXE. With Windows, Python 3.10+ and Tk installed, run the following in the project folder.
 
@@ -86,3 +86,10 @@ A desktop heartbeat gap of at least 60 seconds or a backward clock change pauses
 ## Windows x64 installer candidate
 
 After building and copying the EXE, use 64-bit Python 3.12 to run `python -B package_msi.py`. The unsigned MSI targets `%LOCALAPPDATA%\Programs\KeepGoing` for the current user. The Start menu shortcut uses the saved language. Load the KeepGoing subfolder manually for the browser extension. Exit earlier versions first. Separate test products built with the same script passed installation, upgrade, downgrade prevention and removal. The portable build is also available.
+
+## Windows signing
+
+Start with a freshly built EXE in the source root, Windows PowerShell 5.1 and x64 Python 3.12. The script signs a staged EXE, builds the ZIP and MSI, signs the MSI and hashes both final packages. The ZIP itself has no Authenticode signature. Keep private keys in the certificate provider.
+
+- For local tests run `.\sign_windows.ps1 -TestOnly -Thumbprint <test-thumbprint>` with a self-signed CurrentUser My code signing certificate named `CN=KeepGoing RC Test Only`. This mode expects an untrusted root. Never publish these packages as a release.
+- For production run `.\sign_windows.ps1 -Thumbprint <thumbprint> -TimestampUrl <HTTPS-URL>` with Windows SDK SignTool on PATH, a trusted CurrentUser My code signing certificate and the provider's RFC 3161 endpoint. The script checks the signer, trust status and timestamp. Production signing has not been exercised.

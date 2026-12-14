@@ -11,3 +11,10 @@ settings.json
 KeepGoing-templates*.json
 *.log
 soak*.csv
+
+*.pfx
+*.p12
+*.key
+*.pem
+*.msi
+*.cer
