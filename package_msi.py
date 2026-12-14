@@ -15,39 +15,50 @@ def guid(name):
     return '{' + str(uuid.uuid5(NAMESPACE, name)).upper() + '}'
 
 
-def build(target, version):
-    db = m.init_database(str(target),schema,'KeepGoing',guid('product'+version),version,'KeepGoing')
+def build(target, version, *, probe=None):
+    # Test products never share identifiers, user registry keys or paths with real builds.
+    name = 'KeepGoing'
+    if probe is not None:
+        name = 'KGTest' + uuid.UUID(probe).hex
+    def code(label):
+        return guid(label if probe is None else name + label)
+
+    db = m.init_database(str(target),schema,name,code('product'+version),version,'KeepGoing')
     def add(table, *rows):
         m.add_data(db, table, list(rows))
     for table in sequence.tables:
-        add(table, *(row for row in getattr(sequence,table) if row[2] > 0))
-    add('Property', ('UpgradeCode',guid('upgrade')), ('ARPNOMODIFY','1'),
+        # Discover related products before checking downgrade conditions.
+        # Remove old files inside the transaction, before installing unversioned files.
+        order = {'FindRelatedProducts': 50, 'RemoveExistingProducts': 1520}
+        add(table, *((action, condition, order.get(action, position))
+                     for action, condition, position in getattr(sequence,table) if position > 0))
+    add('Property', ('UpgradeCode',code('upgrade')), ('ARPNOMODIFY','1'),
         ('ARPURLINFOABOUT','https://github.com/amche43/KeepGoing'),
         ('SecureCustomProperties','KGOLDER;KGNEWER'))
-    add('Upgrade', (guid('upgrade'),None,version,None,0,None,'KGOLDER'),
-        (guid('upgrade'),version,None,None,2,None,'KGNEWER'))
+    add('Upgrade', (code('upgrade'),None,version,None,0,None,'KGOLDER'),
+        (code('upgrade'),version,None,None,2,None,'KGNEWER'))
     add('LaunchCondition',('Installed OR NOT KGNEWER','A newer KeepGoing version is already installed.'))
     add('Directory',('TARGETDIR',None,'SourceDir'),('LocalAppDataFolder','TARGETDIR','.'),
         ('ProgramMenuFolder','TARGETDIR','.'),('Programs','LocalAppDataFolder','Programs'),
-        ('APPDIR','Programs','KGAPP|KeepGoing'),('Extension','APPDIR','KGEXT|KeepGoing'),
+        ('APPDIR','Programs','KGAPP|'+name),('Extension','APPDIR','KGEXT|KeepGoing'),
         ('Locales','Extension','_locales'),('English','Locales','en'),('Chinese','Locales','zh_CN'))
     feature=m.Feature(db,'Desktop','KeepGoing','KeepGoing desktop and browser extension',1)
     cab=m.CAB('payload.cab')
     dirs={'.':'APPDIR','KeepGoing':'Extension','KeepGoing/_locales/en':'English','KeepGoing/_locales/zh_CN':'Chinese'}
     for folder in dirs.values():
-        add('Component',(folder,guid(folder),folder,260,None,'Key'+folder))
+        add('Component',(folder,code(folder),folder,260,None,'Key'+folder))
         add('FeatureComponents',(feature.id,folder))
-        add('Registry',('Key'+folder,1,'Software\\KeepGoing\\Installer',folder,version,folder))
+        add('Registry',('Key'+folder,1,'Software\\'+name+'\\Installer',folder,version,folder))
         add('RemoveFile',('Cleanup'+folder,folder,None,folder,2))
     add('RemoveFile',('CleanupLocales','Extension',None,'Locales',2))
     files=[APP,'en.json','run.cjs','Start.cmd','Start-EN.cmd','Start-ZH.cmd']
     files += ['KeepGoing/'+s for s in EXT if s.endswith(('.js','.json','.html','.png','.ico'))]
-    for i,name in enumerate(files):
-        path=ROOT/name
-        folder=dirs[Path(name).parent.as_posix()]
+    for i,relative in enumerate(files):
+        path=ROOT/relative
+        folder=dirs[Path(relative).parent.as_posix()]
         number,key=cab.append(str(path),f'Payload{i}',None)
         add('File',(key,folder,f'KG{i}|{path.name}',path.stat().st_size,None,None,512,number))
-    add('Shortcut',('MainLink','ProgramMenuFolder','KGAPP|KeepGoing','APPDIR',
+    add('Shortcut',('MainLink','ProgramMenuFolder','KGAPP|'+name,'APPDIR',
                     '[APPDIR]KeepGoingDesktop.exe',None,'KeepGoing',None,None,None,1,'APPDIR'))
     cab.commit(db)
     db.Commit()
@@ -66,4 +77,5 @@ if __name__=='__main__':
     digest=hashlib.sha256(out.read_bytes()).hexdigest()
     out.with_suffix('.msi.sha256').write_text(digest+'  '+out.name+'\n','ascii')
     print(out,len(files),digest)
+
 

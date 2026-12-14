@@ -85,4 +85,4 @@ python -m PyInstaller --onefile --windowed --name KeepGoingDesktop --icon KeepGo
 
 ## Windows x64 安装包候选版
 
-使用 64 位 Python 3.12，在构建并复制新版 EXE 后运行 `python -B package_msi.py`。生成的未签名 MSI 面向当前用户，目标目录为 `%LOCALAPPDATA%\Programs\KeepGoing`。开始菜单入口使用保存的语言。浏览器扩展需手动加载安装目录内的 KeepGoing 子目录。安装前退出旧版。MSI 尚未完成真实安装、升级和卸载验收，日常使用建议选择便携版。
+使用 64 位 Python 3.12，在构建并复制新版 EXE 后运行 `python -B package_msi.py`。生成的未签名 MSI 面向当前用户，目标目录为 `%LOCALAPPDATA%\Programs\KeepGoing`。开始菜单入口使用保存的语言。浏览器扩展需手动加载安装目录内的 KeepGoing 子目录。安装前退出旧版。同一构建脚本生成的独立测试包已通过安装、升级、阻止降级和卸载检查。候选 MSI 未签名，日常使用也可选择便携版。

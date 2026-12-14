@@ -85,4 +85,4 @@ A desktop heartbeat gap of at least 60 seconds or a backward clock change pauses
 
 ## Windows x64 installer candidate
 
-After building and copying the EXE, use 64-bit Python 3.12 to run `python -B package_msi.py`. The unsigned MSI targets `%LOCALAPPDATA%\Programs\KeepGoing` for the current user. The Start menu shortcut uses the saved language. Load the KeepGoing subfolder manually for the browser extension. Exit earlier versions first. Use the portable build for daily work until install, upgrade and uninstall testing is complete.
+After building and copying the EXE, use 64-bit Python 3.12 to run `python -B package_msi.py`. The unsigned MSI targets `%LOCALAPPDATA%\Programs\KeepGoing` for the current user. The Start menu shortcut uses the saved language. Load the KeepGoing subfolder manually for the browser extension. Exit earlier versions first. Separate test products built with the same script passed installation, upgrade, downgrade prevention and removal. The portable build is also available.
