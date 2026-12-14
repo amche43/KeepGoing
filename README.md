@@ -4,7 +4,7 @@
 
 让 AI 在一轮回复结束后，按你的计划继续下一步。你可以只收提醒、每轮审核，或安排一组任务，在指定步骤前暂停。
 
-![KeepGoing 桌面端，离线演示](screens/full.png)
+![KeepGoing 桌面端，离线演示](docs/screens/full.png)
 
 ## 从一次离线演示开始
 
@@ -41,7 +41,7 @@ python -X utf8 desktop.py --zh
 
 ## 只看进度
 
-![小窗](screens/mini.png)　![悬浮状态栏](screens/float.png)
+![小窗](docs/screens/mini.png)　![悬浮状态栏](docs/screens/float.png)
 
 - **Ctrl+M** 切换小窗，**Ctrl+J** 切换悬浮栏，点圆形按钮收成圆点。悬停展开，右键返回完整窗口。
 - **Ctrl+Alt+F8** 紧急停止。快捷键被占用时使用桌面按钮。程序会取消本地续发和预约，尝试停止进程，并通知已配对的活动页面。网页可能延迟接收。停止不会回滚文件或撤回已提交的请求。
@@ -54,22 +54,7 @@ python -X utf8 desktop.py --zh
 - 桌面设置存放在 `%LOCALAPPDATA%\KeepGoing`。模板和可选断点是本机明文，可能包含提示词、目录和会话 ID。扩展可读取受支持的聊天页。实际请求会发送给选定的 AI 平台。请勿公开配对码、密钥或未脱敏日志。
 - 手动检查更新会访问 GitHub 正式发布接口。当前候选版为源码提交，和正式发布分开。
 
-[中文使用指南](快速开始.txt) · [扩展说明](KeepGoing/使用说明.txt) · [模板示例](示例模板.json) · [验收记录](RC-CHECKS.md) · [提交问题](https://github.com/amche43/KeepGoing/issues)
-
-## 本地打包
-
-```powershell
-python -m pip install pyinstaller
-python -m PyInstaller --onefile --windowed --name KeepGoingDesktop --icon KeepGoing/KeepGoing.ico desktop.py
-```
-
-将生成的 EXE 放回项目根目录，保留 `en.json`、`run.cjs` 与整个 `KeepGoing/` 文件夹。测试命令见验收记录。
-
-## Windows 便携包
-
-解压全部文件后双击 Start.cmd，使用已保存的语言。便携版无需安装 Python。运行真实桌面任务仍需 Node.js 和 Codex CLI。便携包不含开发源码，源码与测试见 [GitHub](https://github.com/amche43/KeepGoing)。
-
-维护者在重新构建并替换根目录的 EXE 后，运行 `python -X utf8 package_portable.py`。脚本会测试启动入口，在临时目录解压并自检中英文程序，通过后在上一级目录生成 ZIP 和 SHA-256 校验文件。需要 Windows PowerShell 5.1 允许运行本地测试脚本。
+[中文使用指南](docs/快速开始.txt) · [扩展说明](docs/使用说明.txt) · [模板示例](examples/示例模板.json) · [验收记录](docs/RC-CHECKS.md) · [构建与签名](docs/BUILD.md) · [提交问题](https://github.com/amche43/KeepGoing/issues)
 
 ## 断点写入失败
 
@@ -83,13 +68,3 @@ python -m PyInstaller --onefile --windowed --name KeepGoingDesktop --icon KeepGo
 
 桌面程序发现心跳中断至少 60 秒或系统时间回退，会暂停活动中的非演示任务。预约、自动续发或限流重试到点时，如果 Windows 明确报告离线，程序会保留当前步骤并暂停。联网后请核对原会话，点击继续。恢复网络本身不会触发补发。手动发起的首轮不受此检查限制，系统联网也不保证 AI 服务可用。
 
-## Windows x64 安装包候选版
-
-使用 64 位 Python 3.12，在构建并复制新版 EXE 后运行 `python -B package_msi.py`。生成的未签名 MSI 面向当前用户，目标目录为 `%LOCALAPPDATA%\Programs\KeepGoing`。开始菜单入口使用保存的语言。浏览器扩展需手动加载安装目录内的 KeepGoing 子目录。安装前退出旧版。同一构建脚本生成的独立测试包已通过安装、升级、阻止降级和卸载检查。日常使用也可选择便携版。
-
-## Windows 签名
-
-在源码根目录准备好新构建的 EXE，使用 Windows PowerShell 5.1 和 x64 Python 3.12。脚本在临时目录签署 EXE，再构建 ZIP 和 MSI，最后签署 MSI，计算最终 SHA-256。ZIP 本身不含 Authenticode 签名。私钥必须留在证书提供程序内。
-
-- 本地测试使用 `.\sign_windows.ps1 -TestOnly -Thumbprint <测试证书指纹>`，要求当前用户个人证书库中的自签名代码签名证书，主题为 `CN=KeepGoing RC Test Only`。仅接受预期的不受信任根状态。测试包不可作为正式版发布。
-- 正式构建使用 `.\sign_windows.ps1 -Thumbprint <证书指纹> -TimestampUrl <HTTPS时间戳地址>`，需在 PATH 中提供 Windows SDK SignTool，并使用当前用户个人证书库中受信任的代码签名证书和提供方指定的 RFC 3161 服务。脚本核对签名指纹、信任状态和时间戳。正式签名流程尚未实测。

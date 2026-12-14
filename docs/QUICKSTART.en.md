@@ -1,6 +1,6 @@
 # Windows quick start
 
-[English overview](README.en.md) · [简体中文](快速开始.txt)
+[English overview](../README.en.md) · [简体中文](快速开始.txt)
 
 1. Extract the whole bundle, exit earlier versions and run Start-EN.cmd. For source installs, follow the overview.
 2. Start Offline demo. Try Ctrl+M and Ctrl+J, then stop the demo.

@@ -4,7 +4,7 @@ $root = Join-Path ([IO.Path]::GetTempPath()) ("KeepGoing test " + [guid]::NewGui
 New-Item -ItemType Directory -Path $root | Out-Null
 $oldPath = $env:Path
 try {
-    Copy-Item "$PSScriptRoot\Start*.cmd" $root
+    Copy-Item "$PSScriptRoot\..\Start*.cmd" $root
     $exe = Join-Path $root 'KeepGoingDesktop.exe'
     Add-Type -OutputAssembly $exe -OutputType ConsoleApplication -TypeDefinition @"
 using System;

@@ -1,5 +1,8 @@
-import sys,os,ctypes,re
+import sys
 from pathlib import Path
+_REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(_REPO))
+import os,ctypes,re
 sys.argv.append('--selftest')
 import desktop as d
 root=d.root

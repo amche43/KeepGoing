@@ -4,7 +4,7 @@
 
 KeepGoing waits for an AI reply, then sends the next instruction in your queue. You can choose alerts only, review each turn or pause before selected steps.
 
-![Desktop app running the offline demo](screens/full-en.png)
+![Desktop app running the offline demo](docs/screens/full-en.png)
 
 ## Try it offline
 
@@ -41,7 +41,7 @@ Desktop tasks support one-time scheduling, up to five repair attempts and option
 
 ## Keep progress visible
 
-![Mini window](screens/mini-en.png)　![Floating bar](screens/float-en.png)
+![Mini window](docs/screens/mini-en.png)　![Floating bar](docs/screens/float-en.png)
 
 - **Ctrl+M** toggles Mini. **Ctrl+J** toggles the floating bar. Use the circle button to collapse it into a dot. Hover to expand or right-click for the full window.
 - **Ctrl+Alt+F8** triggers emergency stop. If the shortcut is unavailable, use the desktop button. This cancels local schedules and follow-ups, attempts to terminate local processes and signals paired active tabs. Offline pages may miss the command. Existing edits and submitted requests cannot be undone.
@@ -54,22 +54,7 @@ Desktop tasks support one-time scheduling, up to five repair attempts and option
 - Settings live under `%LOCALAPPDATA%\KeepGoing`. Local templates and optional checkpoints are plain text and may contain prompts, paths and session IDs. The extension reads supported chat pages. Your chosen AI service receives actual prompts. Keep credentials and pairing codes private.
 - Manual update checks contact GitHub's stable release endpoint. This candidate is a source commit, separate from stable releases.
 
-[Quick start](QUICKSTART.en.md) · [Extension guide](KeepGoing/USAGE.en.md) · [Template example](example.en.json) · [Test record](RC-CHECKS.en.md) · [Report an issue](https://github.com/amche43/KeepGoing/issues)
-
-## Build on Windows
-
-```powershell
-python -m pip install pyinstaller
-python -m PyInstaller --onefile --windowed --name KeepGoingDesktop --icon KeepGoing/KeepGoing.ico desktop.py
-```
-
-Copy the EXE from dist into the project root. Keep `en.json`, `run.cjs` and the entire `KeepGoing/` directory alongside it. See the test record for commands.
-
-## Portable Windows package
-
-Extract all files and run Start.cmd to use the saved language. The portable build includes the desktop runtime. Python is only needed for source installs and development. Live desktop tasks still require Node.js and Codex CLI. [Source and tests](https://github.com/amche43/KeepGoing)
-
-After replacing the root EXE with a fresh build, run `python -X utf8 package_portable.py`. Windows PowerShell 5.1 must allow local test scripts. The script checks all launchers, extracts the archive and runs both language self-tests before writing a ZIP and SHA-256 checksum in the parent directory.
+[Quick start](docs/QUICKSTART.en.md) · [Extension guide](docs/USAGE.en.md) · [Template example](examples/example.en.json) · [Test record](docs/RC-CHECKS.en.md) · [Build and sign](docs/BUILD.en.md) · [Report an issue](https://github.com/amche43/KeepGoing/issues)
 
 ## Checkpoint write failures
 
@@ -83,13 +68,3 @@ Updated desktop builds share one instance per Windows local settings folder. Lau
 
 A desktop heartbeat gap of at least 60 seconds or a backward clock change pauses active non-demo jobs. If Windows reports offline when a scheduled start, follow-up or rate-limit retry is due, the desktop holds that step. Reconnect, review the conversation and resume manually. Reconnecting alone does not resend it. This check excludes manually started first turns. Windows connectivity does not guarantee service availability.
 
-## Windows x64 installer candidate
-
-After building and copying the EXE, use 64-bit Python 3.12 to run `python -B package_msi.py`. The unsigned MSI targets `%LOCALAPPDATA%\Programs\KeepGoing` for the current user. The Start menu shortcut uses the saved language. Load the KeepGoing subfolder manually for the browser extension. Exit earlier versions first. Separate test products built with the same script passed installation, upgrade, downgrade prevention and removal. The portable build is also available.
-
-## Windows signing
-
-Start with a freshly built EXE in the source root, Windows PowerShell 5.1 and x64 Python 3.12. The script signs a staged EXE, builds the ZIP and MSI, signs the MSI and hashes both final packages. The ZIP itself has no Authenticode signature. Keep private keys in the certificate provider.
-
-- For local tests run `.\sign_windows.ps1 -TestOnly -Thumbprint <test-thumbprint>` with a self-signed CurrentUser My code signing certificate named `CN=KeepGoing RC Test Only`. This mode expects an untrusted root. Never publish these packages as a release.
-- For production run `.\sign_windows.ps1 -Thumbprint <thumbprint> -TimestampUrl <HTTPS-URL>` with Windows SDK SignTool on PATH, a trusted CurrentUser My code signing certificate and the provider's RFC 3161 endpoint. The script checks the signer, trust status and timestamp. Production signing has not been exercised.

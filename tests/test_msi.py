@@ -1,8 +1,11 @@
 """Windows x64 Python 3.12. Registers temporary, separately named per-user MSI products."""
+import sys
 from pathlib import Path
+_REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(_REPO))
+sys.path.insert(0, str(_REPO / 'tools'))
 import os
 import subprocess
-import sys
 import tempfile
 import uuid
 import winreg

@@ -1,11 +1,14 @@
 """Offline integration test: 5 independent jobs, real Node runners, simulated CLI."""
-import os,sys,time,tempfile,subprocess,types
+import sys
 from pathlib import Path
+_REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(_REPO))
+import os,time,tempfile,subprocess,types
 from collections import Counter
 from unittest.mock import patch
 from contextlib import contextmanager
 
-BASE=Path(__file__).resolve().parent
+BASE=_REPO
 
 @contextmanager
 def sandbox():
@@ -42,7 +45,7 @@ def main():
         processes=[]
         def spawn(args,**kw):
             assert kw['env']['KEEPGOING_CLI']=='fake-cli-only'
-            proc=subprocess.Popen([*args[:3],'-r',str(BASE/'mock-cli.cjs'),*args[3:]],**kw)
+            proc=subprocess.Popen([*args[:3],'-r',str(BASE/'tests/mock-cli.cjs'),*args[3:]],**kw)
             processes.append(proc)
             return proc
         d.sp=types.SimpleNamespace(Popen=spawn,PIPE=subprocess.PIPE,run=subprocess.run,SubprocessError=subprocess.SubprocessError)

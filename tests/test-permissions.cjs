@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict')
-const policy=require('./KeepGoing/policy.js')
+const policy=require('../KeepGoing/policy.js')
 for(const [input,category] of [
  ['请允许安装依赖','依赖安装'],['May I install packages?','依赖安装'],
  ['是否允许删除文件','文件变更'],['是否允许联网','网络访问'],

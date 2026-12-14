@@ -1,7 +1,7 @@
 const {chromium}=require('playwright-core'),fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict')
 const base=fs.mkdtempSync(path.join(require('node:os').tmpdir(),'keepgoing-edge-'))
 const ext=path.join(base,'extension')
-fs.cpSync(path.join(__dirname,'KeepGoing'),ext,{recursive:true})
+fs.cpSync(path.join(__dirname,'..','KeepGoing'),ext,{recursive:true})
 const js=path.join(ext,'panel.js')
 const english=process.argv.includes('--en')
 fs.writeFileSync(js,fs.readFileSync(js,'utf8').replace("mode:'closed'","mode:'open'").replace("chrome.i18n.getMessage('language')",english?"'en'":"'zh'"))

@@ -32,16 +32,17 @@ function Protect-PackageFile([string]$File) {
     if ($sig.SignerCertificate.Thumbprint -ne $Thumbprint) { throw 'Signer mismatch' }
     if (!$TestOnly -and ($sig.Status -ne 'Valid' -or !$sig.TimeStamperCertificate)) { throw 'Missing timestamp or invalid signature' }
 }
-$parent = Split-Path $PSScriptRoot
+$repo = Split-Path $PSScriptRoot
+$parent = Split-Path $repo
 $stage = Join-Path $parent ('sign-' + [guid]::NewGuid().ToString('N'))
 $src = Join-Path $stage 'app'
 New-Item -ItemType Directory -Path $src | Out-Null
-Push-Location $PSScriptRoot
+Push-Location $repo
 try {
-    Invoke-CheckedPython -c 'from package_portable import ROOT, FILES; import shutil,sys,pathlib; dest=pathlib.Path(sys.argv[1]); files=FILES+sys.argv[2:]; [( (dest/f).parent.mkdir(parents=True,exist_ok=True),shutil.copyfile(ROOT/f,dest/f)) for f in files]' $src package_portable.py package_msi.py test_instance.py kg_instance.py test_launchers.ps1 desktop.py bridge.py kg_activity.py kg_locale.py kg_workflow.py
+    Invoke-CheckedPython -c 'from tools.package_portable import ROOT, FILES; import shutil,sys,pathlib; dest=pathlib.Path(sys.argv[1]); files=FILES+sys.argv[2:]; [( (dest/f).parent.mkdir(parents=True,exist_ok=True),shutil.copyfile(ROOT/f,dest/f)) for f in files]' $src tools/package_portable.py tools/package_msi.py tests/test_instance.py kg_instance.py tests/test_launchers.ps1 desktop.py bridge.py kg_activity.py kg_locale.py kg_workflow.py
     Protect-PackageFile "$src\KeepGoingDesktop.exe"
-    Invoke-CheckedPython "$src\package_portable.py"
-    Invoke-CheckedPython "$src\package_msi.py"
+    Invoke-CheckedPython "$src\tools\package_portable.py"
+    Invoke-CheckedPython "$src\tools\package_msi.py"
     $msi = Get-Item "$stage\*.msi"
     Protect-PackageFile $msi.FullName
     $zip = Get-Item "$stage\*.zip"

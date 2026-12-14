@@ -19,7 +19,7 @@ if(process.env.KG_TEST_CASE){
   return p
  }
  process.argv[2]='--desktop-turn'
- require('./run.cjs')
+ require('../run.cjs')
 }else{
  for(const k of ['timeout','network','safe','started','unknown','stderr','quota','write','mismatch','duplicate']){
   const input=JSON.stringify({prompt:'test',mode:k==='write'?'workspace-write':'read-only',id:k==='mismatch'?id.replace('1','2'):id})

@@ -1,6 +1,8 @@
-import sys,os,ctypes
+import sys
 from pathlib import Path
-sys.path.insert(0,str(Path(__file__).resolve().parent))
+_REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(_REPO))
+import os,ctypes
 sys.argv.append('--selftest')
 import desktop as d
 from types import SimpleNamespace

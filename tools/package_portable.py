@@ -8,23 +8,24 @@ import sys
 import tempfile
 from zipfile import ZipFile, ZIP_DEFLATED
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 APP = 'KeepGoingDesktop.exe'
 FILES = [APP, 'en.json', 'run.cjs', 'Start.cmd', 'Start-EN.cmd', 'Start-ZH.cmd',
-         '快速开始.txt', 'QUICKSTART.en.md', '示例模板.json', 'example.en.json',
-         'README.md', 'README.en.md', 'RC-CHECKS.md', 'RC-CHECKS.en.md']
-EXT = ['manifest.json', 'KeepGoing.ico', '使用说明.txt', 'USAGE.en.md',
+         'docs/快速开始.txt', 'docs/QUICKSTART.en.md', 'examples/示例模板.json', 'examples/example.en.json',
+         'README.md', 'README.en.md', 'docs/RC-CHECKS.md', 'docs/RC-CHECKS.en.md']
+FILES += ['docs/使用说明.txt','docs/USAGE.en.md','docs/BUILD.md','docs/BUILD.en.md']
+EXT = ['manifest.json', 'KeepGoing.ico',
        'pair.html', 'pair.js', 'adapters.js', 'locale.js', 'panel.js',
        'policy.js', 'worker.js', 'workflows.js', 'workflows-en.js',
        '_locales/en/messages.json', '_locales/zh_CN/messages.json']
 EXT += [f'icon{s}.png' for s in ('',16,32,48,64,128)]
 FILES += ['KeepGoing/' + s for s in EXT]
-FILES += [f'screens/{view}{lang}.png' for view in ('full','mini','float') for lang in ('','-en')]
+FILES += [f'docs/screens/{view}{lang}.png' for view in ('full','mini','float') for lang in ('','-en')]
 
 
 def build():
-    subprocess.run([sys.executable, '-B', str(ROOT/'test_instance.py'), '--exe'],check=True)
-    subprocess.run(['powershell.exe','-NoProfile','-File',str(ROOT/'test_launchers.ps1')],check=True)
+    subprocess.run([sys.executable, '-B', str(ROOT/'tests/test_instance.py'), '--exe'],check=True)
+    subprocess.run(['powershell.exe','-NoProfile','-File',str(ROOT/'tests/test_launchers.ps1')],check=True)
     version = json.loads((ROOT/'KeepGoing/manifest.json').read_text('utf-8-sig'))['version_name']
     target = ROOT.parent / f'KeepGoing-{version}-portable.zip'
     with tempfile.TemporaryDirectory(dir=ROOT.parent, prefix='KeepGoing 验收 ') as tmp:

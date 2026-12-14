@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict'),vm=require('node:vm')
-const src=require('node:fs').readFileSync(__dirname+'/KeepGoing/panel.js','utf8')
+const src=require('node:fs').readFileSync(__dirname+'/../KeepGoing/panel.js','utf8')
 const events={},messages=[]
 let now=100,reply='partial'
 const ctx={tr:s=>s,

@@ -1,5 +1,5 @@
 const assert = require('node:assert/strict')
-const policy = require('./KeepGoing/policy.js')
+const policy = require('../KeepGoing/policy.js')
 const {limitReason} = policy
 for(const [text,expected] of [
  ['You have hit your usage limit.','额度不足'],
