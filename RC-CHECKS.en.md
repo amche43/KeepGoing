@@ -11,3 +11,4 @@ From the project root run these commands. Repeat with --zh. Browser fixtures req
     node test-tabs.cjs --en
 
 Live account testing, a 24-hour soak and installer verification remain pending. [Chinese record and earlier results](RC-CHECKS.md)
+Disk failure and stale versus current recovery checks passed in both languages. Run python -B test_recovery.py --en and repeat with --zh.

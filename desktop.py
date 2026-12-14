@@ -211,7 +211,9 @@ class Job:
             return self.finish('运行失败')
         if not self.round:self.started_at=(time.time(),time.monotonic())
         if not retry:self.round+=1
-        checkpoint(self,"unknown")
+        if not checkpoint(self,"unknown"):
+            self.log+=tr('未能写入断点，本轮未发送。请检查磁盘空间和目录权限。\n')
+            return self.finish('运行失败')
         if self.steps and self.round>1:self.log+=tr(f'\n→ 步骤 {self.round-1}/{self.limit}  ')+self.next_message+'\n'
         self.update(f'队列 {self.round-1}/{self.limit} · 执行中' if self.steps else '执行中')
         if demo:
@@ -525,6 +527,9 @@ def resume_dialog(recovery=None):
             error.set(tr(str(exc)))
             return
         previous_key=next((k for k,v in records.items() if v is recovery),None)
+        if recovery is not None and (not previous_key or any(j.active and j.ticket==previous_key for j in jobs.values())):
+            error.set(tr('断点已变更或正在使用，请重新核对。'))
+            return
         if recovery and recovery.get('sid') and sid!=recovery['sid'].lower():
             error.set(tr('会话 ID 与断点不一致，请核对。'))
             return
@@ -916,9 +921,17 @@ def save():
     if not prefsfile:return True
     try:
         prefsfile.parent.mkdir(parents=True,exist_ok=True)
-        temp=prefsfile.with_suffix('.tmp')
-        temp.write_text(json.dumps(prefs,ensure_ascii=False),'utf8')
-        temp.replace(prefsfile)
+        import tempfile
+        temp=None
+        try:
+            with tempfile.NamedTemporaryFile(mode='w',encoding='utf8',dir=prefsfile.parent,delete=False) as stream:
+                temp=Path(stream.name)
+                json.dump(prefs,stream,ensure_ascii=False)
+                stream.flush()
+                os.fsync(stream.fileno())
+            temp.replace(prefsfile)
+        finally:
+            if temp is not None:temp.unlink(missing_ok=True)
         return True
     except OSError:
         stats.set(tr('本地设置未保存'))
@@ -1365,14 +1378,16 @@ def checkpoint_label(it):
     return (it.get('cause')+' · ' if it.get('cause') else '')+'结果未知'
 
 def checkpoint(job,phase,cause=''):
-    if not getattr(job,'track',False):return
+    if not getattr(job,'track',False):return True
     if phase=='done':records.pop(job.ticket,None)
     else:
         records[job.ticket]=dict(budget=job.budget,attempts=job.retry_count,cause=cause,reset_at=job.reset_at,
             until=time.time()+max(0,job.retry_until-time.monotonic()) if phase=='waiting' else None,
             initial=job.prompt,steps=rows_of(job.steps),sid=job.sid,path=str(job.path),
             stamp=time.strftime('%Y-%m-%d %H:%M'),index=job.round if phase=='ready' else job.round-1,phase=phase)
-    if not save():job.log+=tr('断点保存失败，请勿依赖自动恢复。\n')
+    if save():return True
+    job.log+=tr('断点保存失败，请勿依赖自动恢复。\n')
+    return False
 
 def restore_plan(item,index=0):
     prompts=[item['initial']]+[r['text'] for r in item['steps']]

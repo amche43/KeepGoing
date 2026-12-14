@@ -36,3 +36,4 @@ node test-tabs.cjs
 - 旧版本退出后的热键实测，Windows 10、混合缩放多屏、新环境安装与升级。打包文件已校验，尚未在独立干净系统运行。
 - 签名、安装程序、正式发布说明与 GitHub Release。
 
+复测磁盘写入失败、旧断点拦截和有效断点恢复，请运行 python -B test_recovery.py --zh 和 python -B test_recovery.py --en。两种语言均已通过模拟测试。

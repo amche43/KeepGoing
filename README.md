@@ -70,3 +70,7 @@ python -m PyInstaller --onefile --windowed --name KeepGoingDesktop --icon KeepGo
 解压全部文件后双击 Start.cmd，使用已保存的语言。便携版无需安装 Python。运行真实桌面任务仍需 Node.js 和 Codex CLI。便携包不含开发源码，源码与测试见 [GitHub](https://github.com/amche43/KeepGoing)。
 
 维护者在重新构建并替换根目录的 EXE 后，运行 `python -X utf8 package_portable.py`。脚本会测试启动入口，在临时目录解压并自检中英文程序，通过后在上一级目录生成 ZIP 和 SHA-256 校验文件。需要 Windows PowerShell 5.1 允许运行本地测试脚本。
+
+## 断点写入失败
+
+启用断点的队列在发送前无法保存进度时会停止，当前轮不会发送。请检查磁盘空间和目录权限，核对原会话后再恢复。断点变更后请重新打开恢复窗口。此检查不覆盖未开启断点的任务，也不提供跨进程互斥。
