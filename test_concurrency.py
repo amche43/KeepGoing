@@ -15,6 +15,7 @@ def sandbox():
         d.root.update()
         d.options.update(sound=False,tray=False)
         d.CLI='fake-cli-only'
+        d.connected=lambda:True  # Local mock runners do not require internet.
         assert d.NODE,'Node.js required'
         errors=[]
         d.root.report_callback_exception=lambda *args:errors.append(args)

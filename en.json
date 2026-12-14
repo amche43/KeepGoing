@@ -788,5 +788,6 @@
  "已达到续发上限": "Follow-up limit reached",
  "5 秒后继续，按 Ctrl+C 取消": "Continuing in 5 seconds. Press Ctrl+C to cancel.",
  "未能写入断点，本轮未发送。请检查磁盘空间和目录权限。\n": "Checkpoint write failed. Nothing was sent this turn. Check disk space and folder permissions.\n",
- "断点已变更或正在使用，请重新核对。": "This checkpoint changed or is in use. Review it again."
+ "断点已变更或正在使用，请重新核对。": "This checkpoint changed or is in use. Review it again.",
+ "网络中断 · 未发送，请联网后继续": "Offline · Not sent. Reconnect and resume."
 }

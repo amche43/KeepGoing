@@ -78,3 +78,7 @@ If a tracked queue cannot save its checkpoint before sending, it stops without s
 ## Opening KeepGoing twice
 
 Updated desktop builds share one instance per Windows local settings folder. Launching again requests the existing window without changing tasks or language. Exit fully before changing launch languages or updating. Hiding to the tray keeps the app running. Windows releases the lock after a crash. Leave desktop.lock in place. Older builds, separate profiles and independent browser tasks are outside this lock.
+
+## Sleep and offline handling
+
+A desktop heartbeat gap of at least 60 seconds or a backward clock change pauses active non-demo jobs. If Windows reports offline when a scheduled start, follow-up or rate-limit retry is due, the desktop holds that step. Reconnect, review the conversation and resume manually. Reconnecting alone does not resend it. This check excludes manually started first turns. Windows connectivity does not guarantee service availability.

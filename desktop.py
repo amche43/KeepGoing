@@ -178,6 +178,15 @@ class Job:
             self.log+=tr('预约启动 · '+time.strftime('%Y-%m-%d %H:%M:%S',time.localtime(start_at))+' · 关闭程序将取消。\n')
             self.wait_start()
 
+    def offline_hold(self):
+        if self.mode=='demo' or connected() is not False:return False
+        self.paused=True
+        state='网络中断 · 未发送，请联网后继续'
+        self.log+='\n'+tr(state)+'\n'
+        self.update(state)
+        alert(self,state)
+        return True
+
     def wait_start(self):
         self.timer=None
         handle_hotkeys()
@@ -185,6 +194,7 @@ class Job:
         if not self.active or self.paused or self.start_at is None:return
         left=self.start_at-time.time()
         if left<=0:
+            if self.offline_hold():return
             self.start_at=None
             try:valid=self.path.is_dir() and self.path.resolve()==self.path
             except (OSError,RuntimeError):valid=False
@@ -207,6 +217,7 @@ class Job:
         if not self.active or self.paused or self.retry_until is None:return
         left=self.retry_until-time.monotonic()
         if left<=0:
+            if self.offline_hold():return
             self.retry_until=None
             return self.launch(retry=True)
         self.update(f'限流 · {int(left)+1} 秒后重试')
@@ -319,7 +330,9 @@ class Job:
         self.timer=None
         check_wake()
         if not self.active or self.paused:return
-        if self.left<=0:return self.launch()
+        if self.left<=0:
+            if self.offline_hold():return
+            return self.launch()
         self.update(f'{self.left} 秒后发第 {self.round} 步' if self.steps else f'{self.left} 秒后续发')
         self.left-=1
         self.timer=root.after(1000,self.countdown)
